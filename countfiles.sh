@@ -1,2 +1,3 @@
 #! /bin/bash
-cat -e 
+
+find ./ | wc -l

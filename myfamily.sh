@@ -1,1 +1,1 @@
-curl -s https://acad.learn2earn.ng/assets/superhero/all.json | jq -r "[map(select(.id == ${HERO_ID}))] | .[] .[] .connections.relatives"
+curl -s https://acad.learn2earn.ng/assets/superhero/all.json | jq "[map(select(.id == ${HERO_ID}))] | .[] .[] .connections.relatives" | tr -d ""

@@ -1,26 +1,28 @@
 package piscine
 
-import "fmt"
+import "os"
 
 func PrintNbrInOrder(n int) {
 	if n == 0 {
-		fmt.Print("0")
+		os.Stdout.Write([]byte("0"))
 		return
 	}
+	digits := []int{}
 
-	var digitsCount [10]int
-
-	// Count occurrences of each digit in the number
 	for n > 0 {
 		digit := n % 10
-		digitsCount[digit]++
+		digits = append(digits, digit)
 		n /= 10
 	}
 
-	for digit := 0; digit <= 9; digit++ {
-		for digitsCount[digit] > 0 {
-			fmt.Print(digit)
-			digitsCount[digit]--
+	for i := 0; i < len(digits); i++ {
+		for j := i + 1; j < len(digits); j++ {
+			if digits[i] > digits[j] {
+				digits[i], digits[j] = digits[j], digits[i]
+			}
 		}
+	}
+	for _, digit := range digits {
+		os.Stdout.Write([]byte{byte(digit + '0')})
 	}
 }

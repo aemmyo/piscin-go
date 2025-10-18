@@ -16,7 +16,7 @@ func TrimAtoi(s string) int {
 		i++
 	}
 
-	for i < len(s) && (s[i] >= '0' && s[i] <= '9') {
+	for i < len(s) && s[i] >= '0' && s[i] <= '9' {
 		result = result*10 + int(s[i]-'0')
 		i++
 	}

@@ -2,12 +2,11 @@ package piscine
 
 func PrintNbrInOrder(n int) {
 	if n == 0 {
-		println("0")
+		writeByte('0')
 		return
 	}
 
 	digits := []int{}
-
 	for n > 0 {
 		digits = append(digits, n%10)
 		n /= 10
@@ -22,6 +21,9 @@ func PrintNbrInOrder(n int) {
 	}
 
 	for _, digit := range digits {
-		println(digit)
+		writeByte(byte(digit + '0'))
 	}
+}
+
+func writeByte(b byte) {
 }

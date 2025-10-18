@@ -28,4 +28,3 @@ func PrintNbrInOrder(n int) {
     for _, digit := range digits {
         z01.PrintRune(rune(digit + '0'))  }
     }
-]

@@ -1,27 +1,18 @@
 package piscine
 
-import "fmt"
+import "github.com/01-edu/z01"
 
 func PrintNbrInOrder(n int) {
 	if n == 0 {
-		fmt.Print("0")
-		return
+		z01.PrintRune('0')
 	}
-
-	var digitsCount [10]int
-
-	// Count occurrences of each digit
+	table := []int(nil)
 	for n > 0 {
-		digit := n % 10
-		digitsCount[digit]++
-		n /= 10
+		table = append(table, n%10)
+		n = n / 10
 	}
-
-	// Print digits in ascending order
-	for digit := 0; digit <= 9; digit++ {
-		for digitsCount[digit] > 0 {
-			fmt.Print(digit)
-			digitsCount[digit]--
-		}
+	SortIntegerTable(table)
+	for _, v := range table {
+		z01.PrintRune(rune(v + '0'))
 	}
 }

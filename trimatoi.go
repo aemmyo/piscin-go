@@ -1,7 +1,6 @@
 package piscine
 
 func TrimAtoi(s string) int {
-
 	var result int
 	sign := 1
 	i := 0

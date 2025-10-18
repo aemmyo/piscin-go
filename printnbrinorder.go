@@ -1,17 +1,15 @@
 package piscine
 
-import "os"
-
 func PrintNbrInOrder(n int) {
 	if n == 0 {
-		os.Stdout.Write([]byte("0"))
+		println("0")
 		return
 	}
+
 	digits := []int{}
 
 	for n > 0 {
-		digit := n % 10
-		digits = append(digits, digit)
+		digits = append(digits, n%10)
 		n /= 10
 	}
 
@@ -22,7 +20,8 @@ func PrintNbrInOrder(n int) {
 			}
 		}
 	}
+
 	for _, digit := range digits {
-		os.Stdout.Write([]byte{byte(digit + '0')})
+		println(digit)
 	}
 }

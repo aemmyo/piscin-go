@@ -16,6 +16,8 @@ func PrintNbrInOrder(n int) {
 		digitsCount[digit]++
 		n /= 10
 	}
+
+	// Print digits in ascending order
 	for digit := 0; digit <= 9; digit++ {
 		for digitsCount[digit] > 0 {
 			fmt.Print(digit)

@@ -18,12 +18,10 @@ func PrintNbrInOrder(n int) {
 	for i := 0; i < len(digits)-1; i++ {
 		for j := i + 1; j < len(digits); j++ {
 			if digits[i] > digits[j] {
-
 				digits[i], digits[j] = digits[j], digits[i]
 			}
 		}
 	}
-
 	for _, digit := range digits {
 		z01.PrintRune(rune(digit + '0'))
 	}

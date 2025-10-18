@@ -4,15 +4,27 @@ import "github.com/01-edu/z01"
 
 func PrintNbrInOrder(n int) {
 	if n == 0 {
+
 		z01.PrintRune('0')
+		return
 	}
-	table := []int(nil)
+
+	var digits []int
 	for n > 0 {
-		table = append(table, n%10)
+		digits = append(digits, n%10)
 		n = n / 10
 	}
-	SortIntegerTable(table)
-	for _, v := range table {
-		z01.PrintRune(rune(v + '0'))
+
+	for i := 0; i < len(digits)-1; i++ {
+		for j := i + 1; j < len(digits); j++ {
+			if digits[i] > digits[j] {
+
+				digits[i], digits[j] = digits[j], digits[i]
+			}
+		}
+	}
+
+	for _, digit := range digits {
+		z01.PrintRune(rune(digit + '0'))
 	}
 }

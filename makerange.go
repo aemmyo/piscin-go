@@ -10,4 +10,5 @@ func MakeRange(min int, max int) []int {
 		array[i] = i + min
 	}
 	return array
+
 }

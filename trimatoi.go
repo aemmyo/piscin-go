@@ -1,25 +1,21 @@
 package piscine
 
 func TrimAtoi(s string) int {
-	result := 0
-	sign := 1
-	started := false
-
-	for i := 0; i < len(s); i++ {
-		char := s[i]
-
-		if char >= '0' && char <= '9' {
-			started = true
-			result = result*10 + int(char-'0')
-		} else if char == '-' && !started {
-			sign = -1
-			started = true
-		} else if char == '+' && !started {
-			started = true
-		} else if started {
-			break
-		}
+	if len(s) == 0 {
+		return 0
 	}
-
-	return result * sign
+	var intstr string = ""
+	for _, v := range s {
+		if v == '-' && len(intstr) == 0 {
+			intstr += "-"
+		}
+		if v < '0' || v > '9' {
+			continue
+		}
+		intstr += string(v)
+	}
+	if len(intstr) == 0 || intstr == "-" {
+		return 0
+	}
+	return Atoi(intstr)
 }

@@ -1,16 +1,14 @@
 package piscine
 
-import (
-	"unicode"
-)
-
 func TrimAtoi(s string) int {
 	result := 0
 	sign := 1
 	started := false
 
-	for _, char := range s {
-		if unicode.IsDigit(char) {
+	for i := 0; i < len(s); i++ {
+		char := s[i]
+
+		if char >= '0' && char <= '9' {
 			started = true
 			result = result*10 + int(char-'0')
 		} else if char == '-' && !started {

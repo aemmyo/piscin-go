@@ -1,6 +1,6 @@
 package main
 
-import "github.com/01-edu/z01"
+import "fmt"
 
 type point struct {
 	x int
@@ -15,20 +15,5 @@ func setPoint(ptr *point) {
 func main() {
 	points := &point{}
 	setPoint(points)
-
-	z01.PrintRune('x')
-	z01.PrintRune(' ')
-	z01.PrintRune('=')
-	z01.PrintRune(' ')
-	z01.PrintRune('4')
-	z01.PrintRune('2')
-	z01.PrintRune(',')
-	z01.PrintRune(' ')
-	z01.PrintRune('y')
-	z01.PrintRune(' ')
-	z01.PrintRune('=')
-	z01.PrintRune(' ')
-	z01.PrintRune('2')
-	z01.PrintRune('1')
-	z01.PrintRune('\n')
+	fmt.Printf("x = %d, y = %d\n", points.x, points.y)
 }

@@ -15,15 +15,15 @@ func ListReverse(l *List) {
 		return
 	}
 
-	var prev *NodeL = nil
+	var prev *NodeL
 	current := l.Head
-	l.Tail = l.Head 
+	l.Tail = l.Head
 
 	for current != nil {
-		next := current.Next 
-		current.Next = prev  
-		prev = current      
-		current = next     
+		next := current.Next
+		current.Next = prev
+		prev = current
+		current = next
 	}
 
 	l.Head = prev

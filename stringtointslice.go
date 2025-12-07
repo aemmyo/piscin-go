@@ -7,4 +7,3 @@ func StringToIntSlice(str string) []int {
 	}
 	return intSlice
 }
-
